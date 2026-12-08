@@ -1,182 +1,1067 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Sistema Hospitalar</title>
+    <title>NOCTIS — Instituto Médico Noturno</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+
+    /* =====================================================
+       NOCTIS — LOGIN EM TELA CHEIA
+       ===================================================== */
+
+    html,
+    body:has(.login-container) {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        background: #120e15;
+    }
+
+    .login-page {
+        min-height: 100vh;
+        width: 100%;
+        padding: 0;
+        display: block;
+    }
+
+    /* ---------- ESTRUTURA PRINCIPAL (SEM CARTÃO) ---------- */
+
+    .login-container {
+        width: 100%;
+        max-width: none;
+        min-height: 100vh;
+
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+
+        overflow: hidden;
+
+        background: #120e15;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+
+        position: relative;
+    }
+
+    /* =====================================================
+       LADO ESQUERDO — IMAGEM
+       ===================================================== */
+
+    .login-visual {
+        position: relative;
+        min-height: 100vh;
+        overflow: hidden;
+        background: #050507;
+    }
+
+    .login-bg {
+        position: absolute;
+        inset: 0;
+
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+        object-position: 58% center;
+
+        filter:
+            grayscale(100%)
+            brightness(0.68)
+            contrast(1.12);
+
+        transition: transform 1s ease;
+    }
+
+    .login-visual:hover .login-bg {
+        transform: scale(1.035);
+    }
+
+    /* A borda direita da imagem se funde com o painel */
+    .visual-overlay {
+        position: absolute;
+        inset: 0;
+
+        background:
+            linear-gradient(
+                90deg,
+                rgba(8, 5, 9, 0.10) 0%,
+                rgba(8, 5, 9, 0.18) 45%,
+                rgba(18, 14, 21, 1) 100%
+            ),
+            linear-gradient(
+                0deg,
+                rgba(8, 5, 9, 0.95) 0%,
+                transparent 65%
+            ),
+            linear-gradient(
+                180deg,
+                rgba(8, 5, 9, 0.12),
+                transparent 30%
+            );
+
+        z-index: 1;
+    }
+
+    /* ---------- TEXTO DA IMAGEM ---------- */
+
+    .visual-content {
+        position: absolute;
+        z-index: 2;
+
+        left: clamp(40px, 5vw, 90px);
+        right: 40px;
+        bottom: clamp(50px, 8vh, 100px);
+
+        max-width: 460px;
+    }
+
+    .visual-tag {
+        display: inline-block;
+
+        color: var(--gold);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(184, 154, 98, 0.5);
+    }
+
+    .visual-content h1 {
+        margin: 22px 0 8px;
+
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: clamp(48px, 7vw, 86px);
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        line-height: 1;
+
+        color: #eee4da;
+
+        text-shadow:
+            0 0 25px rgba(142, 36, 54, 0.45);
+    }
+
+    .visual-line {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        color: var(--gold);
+        margin: 22px 0;
+    }
+
+    .visual-line::before,
+    .visual-line::after {
+        content: "";
+        height: 1px;
+        background: var(--gold-soft);
+    }
+
+    .visual-line::before {
+        width: 65px;
+    }
+
+    .visual-line::after {
+        width: 35px;
+    }
+
+    .visual-content p {
+        max-width: 350px;
+
+        color: #c5b8bd;
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: 15px;
+        line-height: 1.9;
+        letter-spacing: 0.04em;
+    }
+
+    .visual-content small {
+        display: block;
+        margin-top: 26px;
+
+        color: var(--gold);
+        font-size: 9px;
+        letter-spacing: 0.2em;
+    }
+
+    .visual-corner {
+        position: absolute;
+        z-index: 2;
+        top: 32px;
+        left: clamp(40px, 5vw, 90px);
+
+        color: rgba(233, 224, 213, 0.65);
+        font-size: 10px;
+        letter-spacing: 0.15em;
+    }
+
+    /* =====================================================
+       LADO DIREITO — FORMULÁRIO
+       ===================================================== */
+
+    .login-panel {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        min-height: 100vh;
+        padding: 55px;
+
+        background:
+            radial-gradient(
+                ellipse at 50% 0%,
+                rgba(142, 36, 54, 0.16),
+                transparent 55%
+            ),
+            linear-gradient(
+                145deg,
+                #1b1319,
+                #120e15 75%
+            );
+
+        position: relative;
+    }
+
+    /* moldura interna removida: sem retângulo */
+    .login-panel::before {
+        content: none;
+    }
+
+    .login-panel-content {
+        position: relative;
+        z-index: 1;
+
+        width: 100%;
+        max-width: 370px;
+    }
+
+    /* ---------- EMBLEMA ---------- */
+
+    .login-emblem {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 28px;
+    }
+
+    .login-emblem img {
+        width: 82px;
+        height: 82px;
+        object-fit: contain;
+
+        filter:
+            drop-shadow(0 0 15px rgba(142, 36, 54, 0.35));
+    }
+
+    /* ---------- CABEÇALHO ---------- */
+
+    .login-panel .login-header {
+        text-align: center;
+        margin-bottom: 38px;
+    }
+
+    .login-panel .institution-label {
+        color: var(--gold);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        margin-bottom: 14px;
+    }
+
+    .login-panel .login-header h2 {
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: clamp(25px, 3vw, 33px);
+        font-weight: 500;
+        letter-spacing: 0.06em;
+
+        color: var(--text-main);
+        margin: 0;
+    }
+
+    .login-panel .institution-subtitle {
+        color: var(--text-muted);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        margin-top: 10px;
+    }
+
+    /* ---------- CAMPOS ---------- */
+
+    .login-panel .campo {
+        margin-bottom: 24px;
+    }
+
+    .login-panel .campo label {
+        display: block;
+
+        color: var(--gold);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+
+        margin-bottom: 9px;
+    }
+
+    .login-panel .campo input {
+        width: 100%;
+        height: 51px;
+
+        margin: 0;
+        padding: 0 17px;
+
+        color: var(--text-main);
+        background: rgba(8, 6, 10, 0.72);
+
+        border: 1px solid rgba(184, 154, 98, 0.23);
+        border-radius: 5px;
+
+        font-size: 13px;
+
+        transition: all 0.3s ease;
+    }
+
+    .login-panel .campo input::placeholder {
+        color: #766b78;
+    }
+
+    .login-panel .campo input:hover {
+        border-color: rgba(184, 154, 98, 0.48);
+    }
+
+    .login-panel .campo input:focus {
+        border-color: var(--gold);
+        background: rgba(8, 6, 10, 0.95);
+
+        box-shadow:
+            0 0 0 3px rgba(184, 154, 98, 0.08),
+            0 0 18px rgba(142, 36, 54, 0.10);
+    }
+
+    /* ---------- BOTÃO ---------- */
+
+    .login-panel form button {
+        width: 100%;
+        min-height: 52px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+
+        margin-top: 12px;
+
+        color: #fff5ee;
+
+        background:
+            linear-gradient(
+                110deg,
+                #6d1c2c,
+                #981f37,
+                #641727
+            );
+
+        border: 1px solid rgba(184, 154, 98, 0.4);
+        border-radius: 5px;
+
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+
+        transition: all 0.3s ease;
+    }
+
+    .login-panel form button span {
+        font-size: 18px;
+        font-weight: 400;
+    }
+
+    .login-panel form button:hover {
+        background:
+            linear-gradient(
+                110deg,
+                #8c2439,
+                #b5354d,
+                #7c1d30
+            );
+
+        border-color: var(--gold);
+
+        box-shadow:
+            0 8px 25px rgba(142, 36, 54, 0.25),
+            0 0 15px rgba(184, 154, 98, 0.08);
+
+        transform: translateY(-2px);
+    }
+
+    /* ---------- MENSAGEM ---------- */
+
+    .login-panel #mensagem {
+        min-height: 20px;
+        margin-top: 16px;
+
+        font-size: 12px;
+        text-align: center;
+    }
+
+    /* ---------- RODAPÉ ---------- */
+
+    .login-panel .login-footer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+
+        margin-top: 38px;
+        padding-top: 22px;
+
+        border-top: none;
+    }
+
+    .footer-line {
+        width: 65px;
+        height: 1px;
+        margin-bottom: 12px;
+
+        background: var(--gold-soft);
+    }
+
+    .login-panel .login-footer span {
+        color: var(--gold);
+
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: 15px;
+        letter-spacing: 0.25em;
+    }
+
+    .login-panel .login-footer p {
+        margin: 0;
+        font-size: 11px;
+    }
+
+    .login-panel .login-footer small {
+        margin-top: 5px;
+
+        color: #756a75;
+        font-size: 8px;
+        letter-spacing: 0.12em;
+        text-align: center;
+    }
+
+    /* =====================================================
+       RESPONSIVIDADE
+       ===================================================== */
+
+    @media (max-width: 900px) {
+
+        .login-container {
+            grid-template-columns: 1fr 0.9fr;
+        }
+
+        .visual-content {
+            left: 30px;
+            right: 25px;
+        }
+
+        .visual-corner {
+            left: 30px;
+        }
+
+        .login-panel {
+            padding: 35px 28px;
+        }
+
+    }
+
+    @media (max-width: 700px) {
+
+        .login-container {
+            grid-template-columns: 1fr;
+            grid-template-rows: auto 1fr;
+        }
+
+        .login-visual {
+            min-height: 280px;
+        }
+
+        .login-bg {
+            object-position: center 30%;
+        }
+
+        .visual-overlay {
+            background:
+                linear-gradient(
+                    0deg,
+                    rgba(18, 14, 21, 1),
+                    rgba(8, 5, 9, 0.15)
+                );
+        }
+
+        .visual-content {
+            left: 25px;
+            bottom: 20px;
+        }
+
+        .visual-content h1 {
+            font-size: 39px;
+            margin: 10px 0;
+        }
+
+        .visual-content p {
+            display: none;
+        }
+
+        .visual-content small {
+            margin-top: 10px;
+            font-size: 8px;
+        }
+
+        .visual-line {
+            margin: 8px 0;
+        }
+
+        .visual-tag {
+            font-size: 8px;
+        }
+
+        .visual-corner {
+            left: 25px;
+            top: 20px;
+        }
+
+        .login-panel {
+            min-height: auto;
+            padding: 35px 28px 45px;
+        }
+
+        .login-emblem img {
+            width: 68px;
+            height: 68px;
+        }
+
+        .login-panel .login-header {
+            margin-bottom: 28px;
+        }
+
+    }
+
+    @media (max-width: 380px) {
+
+        .login-panel {
+            padding: 28px 20px 40px;
+        }
+
+        .visual-content {
+            left: 18px;
+        }
+
+    }
+
+    /* =====================================================
+       PAINEL DE LOGIN PROPORCIONAL
+       Tudo no painel escala com --u, que acompanha a
+       largura E a altura da janela (cabe sem rolagem).
+       ===================================================== */
+
+    @media (min-width: 701px) {
+
+        .login-container {
+            --u: clamp(0.8px, min(0.07vw, 0.115vh), 1.6px);
+        }
+
+        .login-panel {
+            padding: calc(var(--u) * 40) calc(var(--u) * 50);
+        }
+
+        .login-panel-content {
+            max-width: calc(var(--u) * 400);
+        }
+
+        .login-emblem {
+            margin-bottom: calc(var(--u) * 26);
+        }
+
+        .login-emblem img {
+            width: calc(var(--u) * 90);
+            height: calc(var(--u) * 90);
+        }
+
+        .login-panel .login-header {
+            margin-bottom: calc(var(--u) * 34);
+        }
+
+        .login-panel .institution-label {
+            font-size: calc(var(--u) * 11);
+            margin-bottom: calc(var(--u) * 12);
+        }
+
+        .login-panel .login-header h2 {
+            font-size: calc(var(--u) * 36);
+        }
+
+        .login-panel .institution-subtitle {
+            font-size: calc(var(--u) * 13);
+            margin-top: calc(var(--u) * 10);
+        }
+
+        .login-panel .campo {
+            margin-bottom: calc(var(--u) * 22);
+        }
+
+        .login-panel .campo label {
+            font-size: calc(var(--u) * 11);
+            margin-bottom: calc(var(--u) * 9);
+        }
+
+        .login-panel .campo input {
+            height: calc(var(--u) * 54);
+            padding: 0 calc(var(--u) * 18);
+            font-size: calc(var(--u) * 14);
+        }
+
+        .login-panel form button {
+            min-height: calc(var(--u) * 56);
+            margin-top: calc(var(--u) * 10);
+            gap: calc(var(--u) * 15);
+            font-size: calc(var(--u) * 12);
+        }
+
+        .login-panel form button span {
+            font-size: calc(var(--u) * 20);
+        }
+
+        .login-panel #mensagem {
+            min-height: calc(var(--u) * 18);
+            margin-top: calc(var(--u) * 12);
+            font-size: calc(var(--u) * 13);
+        }
+
+        .login-panel .login-footer {
+            margin-top: calc(var(--u) * 28);
+            padding-top: calc(var(--u) * 18);
+            gap: calc(var(--u) * 7);
+        }
+
+        .footer-line {
+            width: calc(var(--u) * 65);
+            margin-bottom: calc(var(--u) * 10);
+        }
+
+        .login-panel .login-footer span {
+            font-size: calc(var(--u) * 16);
+        }
+
+        .login-panel .login-footer p {
+            font-size: calc(var(--u) * 12);
+        }
+
+        .login-panel .login-footer small {
+            font-size: calc(var(--u) * 9);
+        }
+
+    }
+
+    /* =====================================================
+       CAMPOS E BOTÃO COM A MESMA LARGURA
+       ===================================================== */
+
+    .login-panel form {
+        width: 100%;
+    }
+
+    .login-panel .campo input,
+    .login-panel form button {
+        box-sizing: border-box;
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .login-panel .campo input {
+        display: block;
+    }
+
+    /* =====================================================
+       FORMULÁRIO PREENCHENDO O PAINEL (TELAS LARGAS)
+       ===================================================== */
+
+    @media (min-width: 901px) {
+
+        .login-container {
+            grid-template-columns: 1.5fr 0.9fr;
+        }
+
+        .login-panel {
+            padding-left: 4%;
+            padding-right: 4%;
+        }
+
+        .login-panel-content {
+            max-width: calc(var(--u) * 480);
+        }
+
+        .login-panel .campo input {
+            height: calc(var(--u) * 58);
+            font-size: calc(var(--u) * 15);
+        }
+
+        .login-panel form button {
+            min-height: calc(var(--u) * 60);
+            font-size: calc(var(--u) * 13);
+        }
+
+        .login-panel .campo label,
+        .login-panel .institution-label {
+            font-size: calc(var(--u) * 12);
+        }
+
+    }
+
+    </style>
+
 </head>
 
 <body>
 
     <main class="login-page">
 
-        <section class="container">
+        <section class="login-container">
 
-           <div class="logo-container">
-    <img
-        src="vampiro2.png"
-        alt="Emblema do Instituto Noctis"
-        class="logo"
-    >
-</div>
+            <!-- ==================================
+                 LADO ESQUERDO — IMAGEM
+                 ================================== -->
 
-<header class="login-header">
-    <p class="institution-label">INSTITUIÇÃO MÉDICA • ACESSO RESTRITO</p>
+            <div class="login-visual">
 
-    <h1>NOCTIS</h1>
+                <img
+                    src="bgl.jpg"
+                    alt="Imagem institucional Noctis"
+                    class="login-bg"
+                >
 
-    <p class="institution-subtitle">
-        Instituto Médico Noturno
-    </p>
+                <div class="visual-overlay"></div>
 
-    <div class="gothic-divider">
-        <span>✦</span>
-    </div>
+                <div class="visual-content">
 
-    <p>Acesse suas credenciais para continuar.</p>
-</header>
+                    <span class="visual-tag">
+                        INSTITUIÇÃO MÉDICA • ACESSO RESTRITO
+                    </span>
 
-            <form id="formLogin">
+                    <h1>NOCTIS</h1>
 
-                <div class="campo">
-                    <label for="usuario">Usuário</label>
-                    <input
-                        id="usuario"
-                        name="usuario"
-                        type="text"
-                        placeholder="Digite seu usuário"
-                        autocomplete="username"
-                        required
-                    >
+                    <div class="visual-line">
+                        <span>✦</span>
+                    </div>
+
+                    <p>
+                        A medicina encontra a noite.
+                        A excelência permanece eterna.
+                    </p>
+
+                    <small>
+                        INSTITUTO MÉDICO NOTURNO
+                    </small>
+
                 </div>
 
-                <div class="campo">
-                    <label for="senha">Senha</label>
-                    <input
-                        id="senha"
-                        name="senha"
-                        type="password"
-                        placeholder="Digite sua senha"
-                        autocomplete="current-password"
-                        required
-                    >
+                <div class="visual-corner">
+                    Nº 001
                 </div>
 
-                <button id="botaoEntrar" type="submit">
-                    Entrar
-                </button>
+            </div>
 
-                <p id="mensagem" role="status" aria-live="polite"></p>
 
-            </form>
+            <!-- ==================================
+                 LADO DIREITO — LOGIN
+                 ================================== -->
 
-            <footer class="login-footer">
-    <span>NOCTIS</span>
-    <p>Protocolo de acesso institucional</p>
-    <small>USO EXCLUSIVO DE PESSOAL AUTORIZADO</small>
-</footer>
+            <div class="login-panel">
+
+                <div class="login-panel-content">
+
+                    <div class="login-emblem">
+
+                        <img
+                            src="vampiro2.png"
+                            alt="Emblema do Instituto Noctis"
+                        >
+
+                    </div>
+
+
+                    <header class="login-header">
+
+                        <p class="institution-label">
+                            ACESSO AO SISTEMA
+                        </p>
+
+                        <h2>Bem-vindo</h2>
+
+                        <p class="institution-subtitle">
+                            Identifique-se para continuar
+                        </p>
+
+                    </header>
+
+
+                    <!-- FORMULÁRIO -->
+
+                    <form id="formLogin">
+
+                        <div class="campo">
+
+                            <label for="usuario">
+                                USUÁRIO
+                            </label>
+
+                            <input
+                                id="usuario"
+                                name="usuario"
+                                type="text"
+                                placeholder="Digite seu usuário"
+                                autocomplete="username"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="campo">
+
+                            <label for="senha">
+                                SENHA
+                            </label>
+
+                            <input
+                                id="senha"
+                                name="senha"
+                                type="password"
+                                placeholder="Digite sua senha"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                        </div>
+
+
+                        <button id="botaoEntrar" type="submit">
+
+                            ENTRAR NO SISTEMA
+
+                            <span>→</span>
+
+                        </button>
+
+
+                        <p
+                            id="mensagem"
+                            role="status"
+                            aria-live="polite"
+                        ></p>
+
+                    </form>
+
+
+                    <!-- RODAPÉ -->
+
+                    <footer class="login-footer">
+
+                        <div class="footer-line"></div>
+
+                        <span>NOCTIS</span>
+
+                        <p>
+                            Protocolo de acesso institucional
+                        </p>
+
+                        <small>
+                            USO EXCLUSIVO DE PESSOAL AUTORIZADO
+                        </small>
+
+                    </footer>
+
+                </div>
+
+            </div>
 
         </section>
 
     </main>
 
+
+    <!-- =========================================
+         JAVASCRIPT — LOGIN ORIGINAL
+         ========================================= -->
+
     <script>
+
         const formLogin = document.getElementById("formLogin");
         const botaoEntrar = document.getElementById("botaoEntrar");
         const mensagem = document.getElementById("mensagem");
 
+
         function mostrarMensagem(texto, tipo = "erro") {
+
             mensagem.textContent = texto;
             mensagem.className = tipo;
+
         }
 
+
         formLogin.addEventListener("submit", async function(event) {
+
             event.preventDefault();
 
             const usuario = document.getElementById("usuario").value.trim();
             const senha = document.getElementById("senha").value;
 
+
             if (!usuario || !senha) {
+
                 mostrarMensagem("Preencha o usuário e a senha.");
+
                 return;
+
             }
+
 
             botaoEntrar.disabled = true;
             botaoEntrar.textContent = "Entrando...";
+
             mostrarMensagem("");
 
+
             try {
-                const resposta = await fetch("/login", {
+
+                const resposta = await fetch("http://localhost:3000/login", {
+
                     method: "POST",
+
                     headers: {
                         "Content-Type": "application/json"
                     },
-                    body: JSON.stringify({ usuario, senha })
+
+                    body: JSON.stringify({
+                        usuario,
+                        senha
+                    })
+
                 });
+
 
                 let dados;
 
+
                 try {
+
                     dados = await resposta.json();
+
                 } catch {
-                    throw new Error("O servidor retornou uma resposta inválida.");
+
+                    throw new Error(
+                        "O servidor retornou uma resposta inválida."
+                    );
+
                 }
 
+
                 if (!resposta.ok) {
+
                     throw new Error(
                         dados.mensagem || "Não foi possível realizar o login."
                     );
+
                 }
 
+
                 const paginas = {
+
                     triagem: "triagem.html",
+
                     medico: "medico.html",
+
                     atendimento: "atendimento-completo.html",
+
                     admin: "admin.html",
+
                     administrador: "admin.html"
+
                 };
+
 
                 const destino = paginas[dados.tipo];
 
+
                 if (!destino) {
+
                     mostrarMensagem("Usuário ou senha inválidos.");
+
                     return;
+
                 }
+
 
                 window.location.href = destino;
 
+
             } catch (erro) {
+
                 console.error("Erro no login:", erro);
 
+
                 mostrarMensagem(
+
                     erro.message.includes("Failed to fetch")
+
                         ? "Não foi possível conectar ao servidor. Verifique se ele está ligado."
+
                         : erro.message
+
                 );
 
+
             } finally {
+
                 botaoEntrar.disabled = false;
-                botaoEntrar.textContent = "Entrar";
+                botaoEntrar.textContent = "ENTRAR NO SISTEMA →";
+
             }
+
         });
 
-        // Atalho visual para abrir a página administrativa.
+
+
+        // ATALHO ADMINISTRATIVO
         // A autorização real deve ser validada pelo servidor.
+
         document.addEventListener("keydown", function(event) {
+
             if (
                 event.ctrlKey &&
                 event.altKey &&
                 event.key.toLowerCase() === "a"
             ) {
+
                 event.preventDefault();
+
                 window.location.href = "admin.html";
+
             }
+
         });
+
     </script>
 
 </body>
+
 </html>

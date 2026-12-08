@@ -22,14 +22,15 @@ app.get("/", (req, res) => {
 // BANCO DE DADOS
 function readDB() {
   if (!fs.existsSync(DB_FILE)) {
-    const db = {
-      usuarios: [],
-      pacientes: [],
-      triagens: [],
-      consultas: [],
-      tv_chamada: null,
-      tv_historico: []
-    };
+  const db = {
+  usuarios: [],
+  pacientes: [],
+  triagens: [],
+  consultas: [],
+  tv_chamada: null,
+  tv_historico: [],
+  estoque: []
+};
 
     writeDB(db);
     return db;
@@ -43,6 +44,7 @@ function readDB() {
   if (!Array.isArray(db.consultas)) db.consultas = [];
   if (db.tv_chamada === undefined) db.tv_chamada = null;
   if (!Array.isArray(db.tv_historico)) db.tv_historico = [];
+  if (!Array.isArray(db.estoque)) db.estoque = [];
 
   return db;
 }
@@ -424,6 +426,134 @@ app.get("/medicacoes", (req, res) => {
     res.json(readDB().consultas);
   } catch (erro) {
     tratarErro(res, erro, "Erro ao listar consultas.");
+  }
+});
+
+// LISTAR ESTOQUE
+app.get("/estoque", (req, res) => {
+  try {
+    const db = readDB();
+    res.json(db.estoque);
+  } catch (erro) {
+    tratarErro(res, erro, "Erro ao listar estoque.");
+  }
+});
+
+// CADASTRAR ITEM NO ESTOQUE
+app.post("/estoque", (req, res) => {
+  try {
+    const { nome, quantidade, unidade, categoria } = req.body || {};
+    const qtd = Number(quantidade);
+
+    if (typeof nome !== "string" || !nome.trim()) {
+      return res.status(400).json({ erro: "Informe o nome do item." });
+    }
+    if (!Number.isSafeInteger(qtd) || qtd <= 0) {
+      return res.status(400).json({ erro: "A quantidade deve ser um inteiro maior que zero." });
+    }
+    if (typeof unidade !== "string" || !unidade.trim()) {
+      return res.status(400).json({ erro: "Informe a unidade do item." });
+    }
+
+    const db = readDB();
+    const nomeNormalizado = nome.trim().toLocaleLowerCase("pt-BR");
+
+    const duplicado = db.estoque.find(item =>
+      String(item.nome || "").trim().toLocaleLowerCase("pt-BR") === nomeNormalizado &&
+      String(item.unidade || "") === unidade
+    );
+
+    if (duplicado) {
+      return res.status(409).json({
+        erro: "Este item já existe. Use a opção Repor Existente."
+      });
+    }
+
+    const medicamento = {
+      id: Date.now().toString(),
+      nome: nome.trim(),
+      quantidade: qtd,
+      unidade: unidade.trim(),
+      categoria: typeof categoria === "string" ? categoria.trim() : "Geral",
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+
+    db.estoque.push(medicamento);
+    writeDB(db);
+
+    return res.status(201).json({
+      mensagem: "Item cadastrado no estoque.",
+      medicamento
+    });
+  } catch (erro) {
+    tratarErro(res, erro, "Erro ao cadastrar item no estoque.");
+  }
+});
+
+// AJUSTAR / REPOR ESTOQUE
+// quantidade positiva = adiciona; quantidade negativa = retira.
+app.patch("/estoque/:id", (req, res) => {
+  try {
+    const ajuste = Number(req.body?.quantidade);
+
+    if (!Number.isSafeInteger(ajuste) || ajuste === 0) {
+      return res.status(400).json({
+        erro: "O ajuste deve ser um número inteiro diferente de zero."
+      });
+    }
+
+    const db = readDB();
+    const medicamento = db.estoque.find(item =>
+      String(item.id) === String(req.params.id)
+    );
+
+    if (!medicamento) {
+      return res.status(404).json({ erro: "Item não encontrado no estoque." });
+    }
+
+    const novaQuantidade = Number(medicamento.quantidade) + ajuste;
+
+    if (!Number.isSafeInteger(novaQuantidade) || novaQuantidade < 0) {
+      return res.status(400).json({
+        erro: "A retirada não pode deixar o estoque negativo."
+      });
+    }
+
+    medicamento.quantidade = novaQuantidade;
+    medicamento.updatedAt = new Date().toISOString();
+
+    writeDB(db);
+
+    return res.json({
+      mensagem: ajuste > 0 ? "Reposição registrada com sucesso." : "Retirada registrada com sucesso.",
+      medicamento
+    });
+  } catch (erro) {
+    tratarErro(res, erro, "Erro ao atualizar estoque.");
+  }
+});
+
+// REMOVER ITEM DO ESTOQUE
+app.delete("/estoque/:id", (req, res) => {
+  try {
+    const db = readDB();
+    const indice = db.estoque.findIndex(item =>
+      String(item.id) === String(req.params.id)
+    );
+
+    if (indice === -1) {
+      return res.status(404).json({ erro: "Item não encontrado no estoque." });
+    }
+
+    const [removido] = db.estoque.splice(indice, 1);
+    writeDB(db);
+
+    return res.json({
+      mensagem: `${removido.nome} foi removido do estoque.`
+    });
+  } catch (erro) {
+    tratarErro(res, erro, "Erro ao remover item do estoque.");
   }
 });
 

@@ -1752,3 +1752,1274 @@ a:hover {
         flex: 1;
     }
 }
+
+
+
+/* =====================================================
+   NOCTIS — ALMOXARIFADO
+   Mesma linguagem das telas de triagem e médico:
+   linhas douradas finas, borda esquerda como indicador
+   de status, pontos de cor no lugar de emojis.
+   ===================================================== */
+
+.almoxarifado-page {
+    padding: 0 0 48px;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.almoxarifado-page .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 22px 5%;
+
+    background: var(--bg-panel);
+    border-top: 2px solid var(--gold-soft);
+    border-bottom: 1px solid var(--border);
+}
+
+.almoxarifado-page .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* o emoji sai; no lugar, uma moldura gótica com a inicial */
+.almoxarifado-page .logo-icon {
+    width: 46px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    font-size: 0;                       /* esconde o emoji */
+    background: var(--bg-input);
+    border: 1px solid var(--gold-soft);
+    border-radius: 999px 999px 6px 6px;
+    outline: 1px solid var(--border);
+    outline-offset: 3px;
+}
+
+.almoxarifado-page .logo-icon::after {
+    content: "A";
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 20px;
+    color: var(--gold);
+}
+
+.almoxarifado-page .navbar h1 {
+    margin: 0;
+    font-size: clamp(18px, 2.2vw, 24px);
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+}
+
+.almoxarifado-page .nav-brand span {
+    display: block;
+    margin-top: 4px;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.almoxarifado-page .nav-user {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.almoxarifado-page .user-pill {
+    color: var(--text-muted);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+}
+
+.almoxarifado-page .btn-nav {
+    padding: 9px 18px;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.almoxarifado-page .btn-nav:hover {
+    color: #e1c58e;
+    border-color: var(--gold);
+    background: rgba(184, 154, 98, 0.08);
+}
+
+/* ---------- Largura do conteúdo ----------
+   cobre .container, .main-grid, os cards soltos e a div sem classe
+   que envolve o relatório de estoque */
+
+.almoxarifado-page .container,
+.almoxarifado-page .main-grid,
+.almoxarifado-page > .card,
+.almoxarifado-page > div:not([class]) {
+    width: min(94%, 1200px);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.almoxarifado-page .container {
+    margin-top: 32px;
+    margin-bottom: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+}
+
+.almoxarifado-page .main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 24px;
+    margin-bottom: 0;
+}
+
+.almoxarifado-page > .card {
+    margin-top: 24px;
+    margin-bottom: 0;
+}
+
+.almoxarifado-page > div:not([class]) {
+    margin-top: 24px;
+}
+
+/* ---------- Alerta ---------- */
+
+.almoxarifado-page .alerta-estoque {
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 14px 18px;
+
+    color: #ff8995;
+    font-size: 13px;
+
+    background: rgba(194, 75, 89, 0.08);
+    border: 1px solid rgba(194, 75, 89, 0.4);
+    border-left: 4px solid var(--danger);
+    border-radius: 6px;
+}
+
+.almoxarifado-page .alerta-estoque strong {
+    color: #ff8995;
+    font-family: 'Cinzel', Georgia, serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+/* ---------- Indicadores ----------
+   sem caixa de ícone: número grande, rótulo pequeno,
+   cor da borda esquerda indica o estado */
+
+.almoxarifado-page .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.almoxarifado-page .stat-card {
+    padding: 18px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold-soft);
+    border-radius: 8px;
+}
+
+.almoxarifado-page .stat-card:nth-child(2) { border-left-color: var(--success); }
+.almoxarifado-page .stat-card:nth-child(3) { border-left-color: var(--warning); }
+.almoxarifado-page .stat-card:nth-child(4) { border-left-color: var(--danger); }
+
+.almoxarifado-page .stat-icon {
+    display: none;
+}
+
+.almoxarifado-page .stat-value {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--text-main);
+}
+
+.almoxarifado-page .stat-label {
+    margin-top: 6px;
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+}
+
+/* ---------- Cards ---------- */
+
+.almoxarifado-page .card {
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--blood);
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.almoxarifado-page .card:hover {
+    transform: none;
+    border-color: var(--border);
+}
+
+.almoxarifado-page .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.almoxarifado-page .card-header h2,
+.almoxarifado-page .card-header h5,
+.almoxarifado-page .card-header .card-title {
+    margin: 0;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text-main);
+}
+
+.almoxarifado-page .card-body {
+    padding: 24px;
+}
+
+/* ---------- Abas ---------- */
+
+.almoxarifado-page .entrada-tabs {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 26px;
+    border-bottom: 1px solid var(--border);
+}
+
+.almoxarifado-page .tab-btn {
+    flex: none;
+    margin-bottom: -1px;
+    padding: 10px 2px;
+
+    color: var(--text-muted);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+}
+
+.almoxarifado-page .tab-btn:hover {
+    color: var(--text-main);
+    background: none;
+    border-bottom-color: var(--border-strong);
+    box-shadow: none;
+    transform: none;
+}
+
+.almoxarifado-page .tab-btn.active {
+    color: var(--gold);
+    background: none;
+    border-bottom-color: var(--gold);
+}
+
+/* ---------- Formulário ---------- */
+
+.almoxarifado-page #painelNovo,
+.almoxarifado-page #painelRelator {
+    max-width: 520px;
+}
+
+.almoxarifado-page .form-group {
+    margin-bottom: 20px;
+}
+
+.almoxarifado-page .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+.almoxarifado-page .form-group label small {
+    color: var(--text-muted);
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.almoxarifado-page .form-control {
+    width: 100%;
+    margin: 0;
+    padding: 13px 15px;
+}
+
+.almoxarifado-page select.form-control {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 42px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23b89a62' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+}
+
+.almoxarifado-page .btn-full {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+/* ---------- Botões pequenos ---------- */
+
+.almoxarifado-page .btn-sm {
+    padding: 8px 14px;
+    font-size: 11px;
+}
+
+.almoxarifado-page .btn-secondary {
+    color: var(--gold);
+    background: transparent;
+    border: 1px solid var(--border-strong);
+}
+
+.almoxarifado-page .btn-secondary:hover {
+    color: #e1c58e;
+    background: rgba(184, 154, 98, 0.10);
+    border-color: var(--gold);
+    box-shadow: none;
+}
+
+/* ações da tabela: só contorno, para não competir com o status */
+.almoxarifado-page .action-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.almoxarifado-page .action-row .btn-success {
+    color: var(--gold);
+    background: transparent;
+    border: 1px solid var(--border-strong);
+}
+
+.almoxarifado-page .action-row .btn-success:hover {
+    background: rgba(184, 154, 98, 0.10);
+    border-color: var(--gold);
+    box-shadow: none;
+}
+
+.almoxarifado-page .action-row .btn-danger-sm {
+    color: #ff8995;
+    background: transparent;
+    border: 1px solid rgba(194, 75, 89, 0.45);
+}
+
+.almoxarifado-page .action-row .btn-danger-sm:hover {
+    background: rgba(194, 75, 89, 0.12);
+    border-color: var(--danger);
+    box-shadow: none;
+}
+
+/* o modal usa btn-success para salvar: volta ao vinho do sistema */
+.almoxarifado-page .modal-actions .btn-success {
+    color: #fff5ee;
+}
+
+/* ---------- Busca e filtros ---------- */
+
+.almoxarifado-page .search-bar {
+    margin-bottom: 14px;
+}
+
+.almoxarifado-page .search-bar .form-control {
+    max-width: 420px;
+}
+
+.almoxarifado-page .filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.almoxarifado-page .chip {
+    padding: 6px 14px;
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    box-shadow: none;
+    transform: none;
+}
+
+.almoxarifado-page .chip:hover {
+    color: var(--text-main);
+    background: transparent;
+    border-color: var(--border-strong);
+    box-shadow: none;
+    transform: none;
+}
+
+.almoxarifado-page .chip.active {
+    color: var(--gold);
+    background: rgba(184, 154, 98, 0.08);
+    border-color: var(--gold);
+}
+
+/* ---------- Tabela ---------- */
+
+.almoxarifado-page .estoque-table {
+    width: 100%;
+    min-width: 680px;
+    margin-top: 6px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.almoxarifado-page .estoque-table th {
+    padding: 14px 24px;
+    color: var(--gold);
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-strong);
+}
+
+.almoxarifado-page .estoque-table td {
+    padding: 14px 24px;
+    color: var(--text-main);
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+}
+
+.almoxarifado-page .estoque-table tbody tr {
+    background: transparent;
+    transition: background var(--transition);
+}
+
+.almoxarifado-page .estoque-table tbody tr:hover {
+    background: rgba(184, 154, 98, 0.05);
+}
+
+.almoxarifado-page .estoque-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.almoxarifado-page .med-name {
+    font-weight: 600;
+}
+
+.almoxarifado-page .med-cat {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* status: ponto + texto, igual ao selo da tela médica, sem caixa */
+.almoxarifado-page .stock-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 600;
+    background: none;
+    border: 0;
+}
+
+.almoxarifado-page .stock-badge::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 8px currentColor;
+}
+
+.almoxarifado-page .stock-ok       { color: #8ec5a0; }
+.almoxarifado-page .stock-low      { color: #e2c078; }
+.almoxarifado-page .stock-critical { color: #ff8995; }
+.almoxarifado-page .stock-empty    { color: var(--danger); }
+
+/* ---------- Histórico ---------- */
+
+.almoxarifado-page .hist-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold-soft);
+    border-radius: 6px;
+}
+
+.almoxarifado-page .hist-item:last-child {
+    margin-bottom: 0;
+}
+
+.almoxarifado-page .hist-icon {
+    display: none;
+}
+
+.almoxarifado-page .hist-med {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.almoxarifado-page .hist-sub {
+    margin-top: 3px;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.almoxarifado-page .empty {
+    padding: 28px 12px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.almoxarifado-page .empty-icon {
+    display: none;
+}
+
+.almoxarifado-page .empty p {
+    margin: 0;
+}
+
+/* ---------- Modal ---------- */
+
+.almoxarifado-page .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(8, 6, 10, 0.8);
+}
+
+.almoxarifado-page .modal-overlay.open {
+    display: flex;
+}
+
+.almoxarifado-page .modal-box {
+    width: min(100%, 480px);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-top: 2px solid var(--gold-soft);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.almoxarifado-page .modal-title {
+    padding: 26px 28px 24px;
+}
+
+.almoxarifado-page .modal-title h3 {
+    margin: 0 0 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.almoxarifado-page .modal-title .form-group:first-of-type {
+    margin-bottom: 0;
+}
+
+.almoxarifado-page .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+/* ---------- Aviso (toast) ---------- */
+
+.almoxarifado-page .toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1100;
+    max-width: min(92vw, 420px);
+    padding: 13px 20px;
+
+    color: var(--text-main);
+    font-size: 13px;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid var(--success);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.almoxarifado-page .toast-error   { border-left-color: var(--danger); }
+.almoxarifado-page .toast-warning { border-left-color: var(--warning); }
+
+/* ---------- Barra de rolagem ---------- */
+
+.almoxarifado-page ::-webkit-scrollbar { width: 8px; height: 8px; }
+.almoxarifado-page ::-webkit-scrollbar-track { background: var(--bg-main); }
+.almoxarifado-page ::-webkit-scrollbar-thumb {
+    background: var(--blood-dark);
+    border-radius: 10px;
+}
+
+/* ---------- Telas pequenas ---------- */
+
+@media (max-width: 900px) {
+    .almoxarifado-page .stats-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .almoxarifado-page .navbar {
+        padding: 18px;
+    }
+
+    .almoxarifado-page .nav-user {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .almoxarifado-page .card-header,
+    .almoxarifado-page .card-body {
+        padding: 16px;
+    }
+
+    .almoxarifado-page .estoque-table th,
+    .almoxarifado-page .estoque-table td {
+        padding: 12px 16px;
+    }
+
+    .almoxarifado-page .stat-value {
+        font-size: 26px;
+    }
+
+    .almoxarifado-page .entrada-tabs {
+        gap: 16px;
+    }
+}
+
+@media (max-width: 380px) {
+    .almoxarifado-page .stats-bar {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================================
+   NOCTIS — LOGIN REDESIGN
+   Gothic / Dark Luxury / Cinematic
+   ===================================================== */
+
+/* ---------- Página ---------- */
+
+body:has(.login-container) {
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #08070a;
+}
+
+.login-page {
+    min-height: 100vh;
+    width: 100%;
+    padding: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- Estrutura principal ---------- */
+
+.login-container {
+    width: min(100%, 1250px);
+    min-height: 680px;
+
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+
+    overflow: hidden;
+
+    background: #151017;
+    border: 1px solid rgba(184, 154, 98, 0.35);
+    border-radius: 12px;
+
+    box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.65),
+        0 0 40px rgba(142, 36, 54, 0.08);
+
+    position: relative;
+}
+
+/* =====================================================
+   LADO ESQUERDO — IMAGEM
+   ===================================================== */
+
+.login-visual {
+    position: relative;
+    min-height: 680px;
+    overflow: hidden;
+    background: #050507;
+}
+
+.login-bg {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: 58% center;
+
+    filter:
+        grayscale(100%)
+        brightness(0.68)
+        contrast(1.12);
+
+    transition: transform 1s ease;
+}
+
+.login-visual:hover .login-bg {
+    transform: scale(1.035);
+}
+
+/* Camada escura sobre a imagem */
+
+.visual-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 5, 9, 0.12) 0%,
+            rgba(8, 5, 9, 0.20) 45%,
+            rgba(12, 7, 12, 0.92) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(8, 5, 9, 0.95) 0%,
+            transparent 65%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(8, 5, 9, 0.12),
+            transparent 30%
+        );
+
+    z-index: 1;
+}
+
+/* Conteúdo sobre a imagem */
+
+.visual-content {
+    position: absolute;
+    z-index: 2;
+
+    left: 55px;
+    right: 40px;
+    bottom: 65px;
+
+    max-width: 420px;
+}
+
+.visual-tag {
+    display: inline-block;
+
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(184, 154, 98, 0.5);
+}
+
+.visual-content h1 {
+    margin: 22px 0 8px;
+
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(48px, 7vw, 76px);
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    line-height: 1;
+
+    color: #eee4da;
+
+    text-shadow:
+        0 0 25px rgba(142, 36, 54, 0.45);
+}
+
+.visual-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--gold);
+    margin: 22px 0;
+}
+
+.visual-line::before {
+    content: "";
+    width: 65px;
+    height: 1px;
+    background: var(--gold-soft);
+}
+
+.visual-line::after {
+    content: "";
+    width: 35px;
+    height: 1px;
+    background: var(--gold-soft);
+}
+
+.visual-content p {
+    max-width: 350px;
+
+    color: #c5b8bd;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 15px;
+    line-height: 1.9;
+    letter-spacing: 0.04em;
+}
+
+.visual-content small {
+    display: block;
+    margin-top: 26px;
+
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+}
+
+.visual-corner {
+    position: absolute;
+    z-index: 2;
+    top: 28px;
+    left: 32px;
+
+    color: rgba(233, 224, 213, 0.65);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+}
+
+/* =====================================================
+   LADO DIREITO — FORMULÁRIO
+   ===================================================== */
+
+.login-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 55px 55px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(142, 36, 54, 0.13),
+            transparent 55%
+        ),
+        linear-gradient(
+            145deg,
+            #211620,
+            #120e15 75%
+        );
+
+    position: relative;
+}
+
+/* detalhe decorativo */
+
+.login-panel::before {
+    content: "";
+    position: absolute;
+
+    inset: 16px;
+
+    border: 1px solid rgba(184, 154, 98, 0.10);
+    border-radius: 5px;
+
+    pointer-events: none;
+}
+
+.login-panel-content {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 370px;
+}
+
+/* ---------- Emblema ---------- */
+
+.login-emblem {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 28px;
+}
+
+.login-emblem img {
+    width: 82px;
+    height: 82px;
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 0 15px rgba(142, 36, 54, 0.35));
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.login-panel .login-header {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.login-panel .institution-label {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    margin-bottom: 14px;
+}
+
+.login-panel .login-header h2 {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(25px, 3vw, 33px);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+
+    color: var(--text-main);
+    margin: 0;
+}
+
+.login-panel .institution-subtitle {
+    color: var(--text-muted);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    margin-top: 10px;
+}
+
+/* ---------- Divisória ---------- */
+
+.login-panel .gothic-divider {
+    display: none;
+}
+
+/* ---------- Campos ---------- */
+
+.login-panel .campo {
+    margin-bottom: 24px;
+}
+
+.login-panel .campo label {
+    display: block;
+
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+
+    margin-bottom: 9px;
+}
+
+.login-panel .campo input {
+    width: 100%;
+    height: 51px;
+
+    margin: 0;
+    padding: 0 17px;
+
+    color: var(--text-main);
+    background: rgba(8, 6, 10, 0.72);
+
+    border: 1px solid rgba(184, 154, 98, 0.23);
+    border-radius: 5px;
+
+    font-size: 13px;
+
+    transition: all 0.3s ease;
+}
+
+.login-panel .campo input::placeholder {
+    color: #766b78;
+}
+
+.login-panel .campo input:hover {
+    border-color: rgba(184, 154, 98, 0.48);
+}
+
+.login-panel .campo input:focus {
+    border-color: var(--gold);
+    background: rgba(8, 6, 10, 0.95);
+
+    box-shadow:
+        0 0 0 3px rgba(184, 154, 98, 0.08),
+        0 0 18px rgba(142, 36, 54, 0.10);
+}
+
+/* ---------- Botão ---------- */
+
+.login-panel form button {
+    width: 100%;
+    min-height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    margin-top: 12px;
+
+    color: #fff5ee;
+
+    background:
+        linear-gradient(
+            110deg,
+            #6d1c2c,
+            #981f37,
+            #641727
+        );
+
+    border: 1px solid rgba(184, 154, 98, 0.4);
+    border-radius: 5px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+
+    transition: all 0.3s ease;
+}
+
+.login-panel form button span {
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.login-panel form button:hover {
+    background:
+        linear-gradient(
+            110deg,
+            #8c2439,
+            #b5354d,
+            #7c1d30
+        );
+
+    border-color: var(--gold);
+
+    box-shadow:
+        0 8px 25px rgba(142, 36, 54, 0.25),
+        0 0 15px rgba(184, 154, 98, 0.08);
+
+    transform: translateY(-2px);
+}
+
+/* ---------- Mensagem ---------- */
+
+.login-panel #mensagem {
+    min-height: 20px;
+    margin-top: 16px;
+
+    font-size: 12px;
+    text-align: center;
+}
+
+/* ---------- Rodapé ---------- */
+
+.login-panel .login-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+
+    margin-top: 38px;
+    padding-top: 22px;
+
+    border-top: none;
+}
+
+.footer-line {
+    width: 65px;
+    height: 1px;
+    margin-bottom: 12px;
+
+    background: var(--gold-soft);
+}
+
+.login-panel .login-footer span {
+    color: var(--gold);
+
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 0.25em;
+}
+
+.login-panel .login-footer p {
+    margin: 0;
+    font-size: 11px;
+}
+
+.login-panel .login-footer small {
+    margin-top: 5px;
+
+    color: #756a75;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    text-align: center;
+}
+
+/* =====================================================
+   RESPONSIVIDADE
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+    .login-page {
+        padding: 20px;
+    }
+
+    .login-container {
+        grid-template-columns: 1fr 0.9fr;
+        min-height: 620px;
+    }
+
+    .login-visual {
+        min-height: 620px;
+    }
+
+    .visual-content {
+        left: 30px;
+        right: 25px;
+    }
+
+    .login-panel {
+        padding: 35px 28px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .login-page {
+        padding: 14px;
+    }
+
+    .login-container {
+        grid-template-columns: 1fr;
+        max-width: 470px;
+        min-height: auto;
+    }
+
+    .login-visual {
+        min-height: 260px;
+    }
+
+    .login-bg {
+        object-position: center 30%;
+    }
+
+    .visual-overlay {
+        background:
+            linear-gradient(
+                0deg,
+                rgba(8, 5, 9, 0.95),
+                rgba(8, 5, 9, 0.15)
+            );
+    }
+
+    .visual-content {
+        left: 25px;
+        bottom: 20px;
+    }
+
+    .visual-content h1 {
+        font-size: 39px;
+        margin: 10px 0;
+    }
+
+    .visual-content p {
+        display: none;
+    }
+
+    .visual-content small {
+        margin-top: 10px;
+        font-size: 8px;
+    }
+
+    .visual-line {
+        margin: 8px 0;
+    }
+
+    .visual-tag {
+        font-size: 8px;
+    }
+
+    .login-panel {
+        padding: 35px 28px;
+    }
+
+    .login-panel::before {
+        inset: 9px;
+    }
+
+    .login-emblem img {
+        width: 68px;
+        height: 68px;
+    }
+
+    .login-panel .login-header {
+        margin-bottom: 28px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .login-page {
+        padding: 8px;
+    }
+
+    .login-panel {
+        padding: 28px 20px;
+    }
+
+    .visual-content {
+        left: 18px;
+    }
+
+}
